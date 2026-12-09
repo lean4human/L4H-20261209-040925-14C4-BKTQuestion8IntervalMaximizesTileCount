@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the translates $S+t$ with $t\\in T$ form a disjoint partition of $\\mathbb Z$",
+      "id": "translational-tile",
+      "lean_fragment": "∃ T : Set ℤ, ∀ x : ℤ, ∃! s : ℤ, s ∈ S ∧ x - s ∈ T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $N(M)$ be the number of subsets $S\\subseteq M$ that tile $\\mathbb Z$ by translations",
+      "id": "count-tile-subsets",
+      "lean_fragment": "(M.powerset.filter BKTQuestion8.Tiles).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$ and every $M\\subseteq\\mathbb Z$ with $|M|=n$",
+      "id": "arbitrary-equal-cardinality",
+      "lean_fragment": "∀ (n : ℕ) (M : Finset ℤ), M.card = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(M)\\le N(\\{1,2,\\ldots,n\\})",
+      "id": "interval-maximality",
+      "lean_fragment": "BKTQuestion8.tileCount M ≤ BKTQuestion8.tileCount (Finset.Icc (1 : ℤ) (n : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68704c3677fbd00209037858c8aeef5b4265b89a",
+  "reading": {
+    "en": {
+      "contribution": "The target compares all finite integer sets directly with an interval of the same size. The comparison allows ties and includes the trivial empty case.",
+      "credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the exact interval question in arXiv:2303.07956v1, §3, p. 4, Question 12, second sentence (14 March 2023). It is Question 8, second sentence, in arXiv:2303.07956v2, §3, p. 6, and in Electronic Journal of Combinatorics 33(3), #P3.28, §3, p. 6, DOI 10.37236/14513. Their Theorem 1 gives the asymptotic interval count. Ghosal, Lim, and Tzalik give sharper interval asymptotics in arXiv:2611.05321v1, Theorem 1.5.",
+      "motivation": "The authors establish the growth rate of the number of translational tiles contained in long integer intervals. The second part of Question 8 asks which ambient sets maximize the count at each fixed cardinality.",
+      "statement": "For a finite set $M\\subseteq\\mathbb Z$, let $N(M)$ be the number of subsets $S\\subseteq M$ that tile $\\mathbb Z$ by translations. For every positive integer $n$ and every $M\\subseteq\\mathbb Z$ with $|M|=n$, is\n$$\nN(M)\\le N(\\{1,2,\\ldots,n\\})?\n$$",
+      "title": "Do Integer Intervals Maximize the Number of Contained Tiles?"
+    },
+    "zh": {
+      "contribution": "目标逐一比较任意有限整数集合与等势区间的平铺子集数，允许并列最大值，并包含空集的平凡情形。",
+      "credit": "Itai Benjamini、Gady Kozma 与 Elad Tzalik 在 2023 年 3 月 14 日发布的 arXiv:2303.07956v1 第 3 节第 4 页问题 12 的第二句提出该问。arXiv:2303.07956v2 与期刊版 DOI 10.37236/14513 均在第 3 节第 6 页将其列为问题 8 的第二句。三位作者的定理 1 给出区间计数的渐近增长率。Ghosal、Lim 与 Tzalik 在 arXiv:2611.05321v1 的定理 1.5 给出更精确的区间渐近公式。",
+      "motivation": "作者确定了长整数区间所含平移平铺子集数的渐近增长率。问题 8 的第二问考察在每个固定基数下哪些母集能达到最大计数。",
+      "statement": "对有限集合 $M\\subseteq\\mathbb Z$，记 $N(M)$ 为其中能通过平移铺满 $\\mathbb Z$ 的子集 $S\\subseteq M$ 的个数。是否对每个正整数 $n$ 以及每个满足 $|M|=n$ 的 $M\\subseteq\\mathbb Z$，都有\n$$\nN(M)\\le N(\\{1,2,\\ldots,n\\})?\n$$",
+      "title": "连续整数区间所含的平铺子集数是否最多？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-040925-14C4-BKTQuestion8IntervalMaximizesTileCount",
+  "review_scope": {
+    "boundary_cases": "At n = 0 both ambient sets are empty. The empty set cannot cover x = 0, so both counts vanish.",
+    "correspondence": {
+      "conclusion": "The interval's count is an attained upper bound on the number of tiles contained in each M of cardinality n.",
+      "correspondence": "For fixed x, unique s with x − s in T is equivalent to unique shift t with x − t in S. Natural cardinality gives the exact count, and integer Finset.Icc gives precisely the n consecutive integers beginning at 1.",
+      "definitions": "A disjoint translational covering of ℤ is equivalent to unique membership of each integer in one translated copy. The powerset count counts tile subsets.",
+      "hypotheses": "All finite subsets M of ℤ of cardinality n are included, for every positive n and the equivalent extension at n = 0.",
+      "reviewer": "site-review-uTmmTJsF-NJYSR66AXo6qNgcRuRtOctdrvXoJZ0zztU",
+      "scope": "The second question is a pointwise extremal comparison. The first question asks for an asymptotic upper bound uniform over M. Question 9 concerns powers of two and Question 10 concerns maximal perfect subsets in dimensions at least two.",
+      "source_statement": "arXiv:2303.07956v2, §3, p. 6, Question 8, second sentence, with the translation-tiling definition in §1, p. 1. https://arxiv.org/html/2303.07956v2#Thmtheorem8"
+    },
+    "dependencies": "The exact frozen file elaborated on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Independent Lean checks establish the swap between unique tile points and unique shifts, interval cardinality and the empty case.",
+    "domains": "ℕ for n and the counts, Finset ℤ for ambient sets and tiles, and Set ℤ for translations.",
+    "nonvacuity": "The comparison interval has cardinality n and supplies an equality case for every n. Singletons tile ℤ by translates.",
+    "preparer": "site-publication-68704c3677fbd00209037858c8aeef5b4265b89a",
+    "reviewer": "site-review-uTmmTJsF-NJYSR66AXo6qNgcRuRtOctdrvXoJZ0zztU",
+    "source_sha256": "597dae7a35beef9d4013e77611576b13ae4a07ced87b8e9c2301db4d1fd71d02",
+    "target_digest": "6488a28bc396fecba430be5eae9ed7a5d2d1e47445b79cf6a3cdaf8abd20a314"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Gady Kozma",
+      "Elad Tzalik"
+    ],
+    "locator": "arXiv:2303.07956v2, §3, p. 6, Question 8, second sentence.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Kozma, and Tzalik prove in Theorem 1 that the interval count is $(3^{1/3}+o(1))^n$ in dimension one. They pose the exact comparison with arbitrary sets of size $n$ in the second sentence of Question 8.",
+    "revision": "68704c3677fbd00209037858c8aeef5b4265b89a",
+    "sha256": "597dae7a35beef9d4013e77611576b13ae4a07ced87b8e9c2301db4d1fd71d02"
+  },
+  "source_digest": "597dae7a35beef9d4013e77611576b13ae4a07ced87b8e9c2301db4d1fd71d02",
+  "sources": {
+    "README.md": {
+      "sha256": "597dae7a35beef9d4013e77611576b13ae4a07ced87b8e9c2301db4d1fd71d02"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.ExistsUnique\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Int.Interval\n\n/-- A finite set whose translates by a set of integers partition the integers. -/\ndef BKTQuestion8.Tiles (S : Finset ℤ) : Prop :=\n  ∃ T : Set ℤ, ∀ x : ℤ, ∃! s : ℤ, s ∈ S ∧ x - s ∈ T\n\n/-- The number of tile subsets of `M`, counted once per subset. -/\nnoncomputable def BKTQuestion8.tileCount (M : Finset ℤ) : ℕ := by\n  classical\n  exact (M.powerset.filter BKTQuestion8.Tiles).card\n\n/-- Benjamini–Kozma–Tzalik, Question 8, second clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (M : Finset ℤ), M.card = n →\n    BKTQuestion8.tileCount M ≤ BKTQuestion8.tileCount (Finset.Icc (1 : ℤ) (n : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "6488a28bc396fecba430be5eae9ed7a5d2d1e47445b79cf6a3cdaf8abd20a314"
+  },
+  "target_id": "proposition"
+}
