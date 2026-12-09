@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The requirement at x = 0 excludes S = ∅.",
+      "clause": "translational-tile",
+      "conclusion": "The uniqueness and existence clauses give pairwise disjointness and coverage of ℤ.",
+      "definitions": "The map s ↦ x − s bijects qualifying tile points with shifts t satisfying x ∈ S+t.",
+      "dependencies": "Set membership, integer subtraction and Lean's unique-existence quantifier.",
+      "hypotheses": "S is a finite subset of ℤ and T ranges over arbitrary subsets of ℤ.",
+      "nonvacuity": "A singleton tiles using T = ℤ.",
+      "quantifiers": "For each candidate S, there exists a set T of integer shifts. For each integer x there is exactly one qualifying s.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the exact interval question in arXiv:2303.07956v1, §3, p. 4, Question 12, second sentence (14 March 2023). It is Question 8, second sentence, in arXiv:2303.07956v2, §3, p. 6, and in Electronic Journal of Combinatorics 33(3), #P3.28, §3, p. 6, DOI 10.37236/14513. Their Theorem 1 gives the asymptotic interval count. Ghosal, Lim, and Tzalik give sharper interval asymptotics in arXiv:2611.05321v1, Theorem 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty powerset candidate ∅ fails tileability, yielding N(∅) = 0.",
+      "clause": "count-tile-subsets",
+      "conclusion": "Cardinality counts each selected S once, independently of the number of shift sets.",
+      "definitions": "The powerset contains each finite subset once and the filter selects precisely the tiles.",
+      "dependencies": "Mathlib's Finset.powerset, Finset.filter and Finset.card with classical decidability.",
+      "hypotheses": "The finite set M ranges over all Finset ℤ.",
+      "nonvacuity": "Every nonempty M contributes its singletons.",
+      "quantifiers": "For each ambient set M, consider every subset S of M.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the exact interval question in arXiv:2303.07956v1, §3, p. 4, Question 12, second sentence (14 March 2023). It is Question 8, second sentence, in arXiv:2303.07956v2, §3, p. 6, and in Electronic Journal of Combinatorics 33(3), #P3.28, §3, p. 6, DOI 10.37236/14513. Their Theorem 1 gives the asymptotic interval count. Ghosal, Lim, and Tzalik give sharper interval asymptotics in arXiv:2611.05321v1, Theorem 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The included n = 0 case forces M = ∅ and both counts vanish.",
+      "clause": "arbitrary-equal-cardinality",
+      "conclusion": "Each such ambient set is subject to the same interval comparison for that n.",
+      "definitions": "Finite subsets of ℤ are represented by Finset ℤ and M.card is their cardinality.",
+      "dependencies": "Mathlib's finite sets and the natural-number cardinality function.",
+      "hypotheses": "The hypothesis M.card = n fixes size and places no restriction on positions, diameter or signs.",
+      "nonvacuity": "The comparison interval itself has n elements for every n.",
+      "quantifiers": "The bound is required for every size n and every M with |M| = n.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the exact interval question in arXiv:2303.07956v1, §3, p. 4, Question 12, second sentence (14 March 2023). It is Question 8, second sentence, in arXiv:2303.07956v2, §3, p. 6, and in Electronic Journal of Combinatorics 33(3), #P3.28, §3, p. 6, DOI 10.37236/14513. Their Theorem 1 gives the asymptotic interval count. Ghosal, Lim, and Tzalik give sharper interval asymptotics in arXiv:2611.05321v1, Theorem 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the interval is empty. Taking M to be the interval yields equality for every n.",
+      "clause": "interval-maximality",
+      "conclusion": "The interval gives an attained exact maximum, with ties allowed. A negative answer requires a strict count excess for some finite ambient set.",
+      "definitions": "Finset.Icc (1 : ℤ) (n : ℤ) represents 1 through n. Translating S by a and T by −a preserves the disjoint partition.",
+      "dependencies": "Mathlib's integer Finset.Icc and the order on natural-number counts.",
+      "hypotheses": "The right-hand interval has the required cardinality and is one of the allowed ambient sets.",
+      "nonvacuity": "Every size has an interval witness.",
+      "quantifiers": "The comparison holds at every fixed size and for every ambient set of that size.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the exact interval question in arXiv:2303.07956v1, §3, p. 4, Question 12, second sentence (14 March 2023). It is Question 8, second sentence, in arXiv:2303.07956v2, §3, p. 6, and in Electronic Journal of Combinatorics 33(3), #P3.28, §3, p. 6, DOI 10.37236/14513. Their Theorem 1 gives the asymptotic interval count. Ghosal, Lim, and Tzalik give sharper interval asymptotics in arXiv:2611.05321v1, Theorem 1.5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b80a7ff76078de5112c9b3878386aa596cc2a764b5707d0299a039d84a4c88c6",
+  "repository": "lean4human/L4H-20261209-040925-14C4-BKTQuestion8IntervalMaximizesTileCount",
+  "reviewer_operation": "site-review-uTmmTJsF-NJYSR66AXo6qNgcRuRtOctdrvXoJZ0zztU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements and Lean proposition cover the complete second sentence of Question 8, including unrestricted finite ambient sets, translational partition of ℤ, one count per tile subset, the exact equal-size comparison and attainment by the interval. The same authors' 2023 v1 poses the identical comparison as Question 12. The 2026 version cited by the publication retains it as Question 8, as does the journal version. Theorem 1 and Ghosal–Lim–Tzalik Theorem 1.5 concern interval counts, while the checked TrureTuring declarations concern the powers-of-two questions.",
+  "source_digest": "597dae7a35beef9d4013e77611576b13ae4a07ced87b8e9c2301db4d1fd71d02",
+  "target_id": "proposition"
+}
