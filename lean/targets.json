@@ -24,6 +24,30 @@
           "value": "若答案为是，对每个 $n$，最大值就恰为 $N(\\{1,\\ldots,n\\})$。结合定理 1，还可得到所有 $n$ 元整数集合中这一最大值的精确渐近指数增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 both ambient sets are empty. The empty set cannot cover x = 0, so both counts vanish.",
+        "correspondence": {
+          "conclusion": "The interval's count is an attained upper bound on the number of tiles contained in each M of cardinality n.",
+          "correspondence": "For fixed x, unique s with x − s in T is equivalent to unique shift t with x − t in S. Natural cardinality gives the exact count, and integer Finset.Icc gives precisely the n consecutive integers beginning at 1.",
+          "definitions": "A disjoint translational covering of ℤ is equivalent to unique membership of each integer in one translated copy. The powerset count counts tile subsets.",
+          "hypotheses": "All finite subsets M of ℤ of cardinality n are included, for every positive n and the equivalent extension at n = 0.",
+          "reviewer": "site-review-uTmmTJsF-NJYSR66AXo6qNgcRuRtOctdrvXoJZ0zztU",
+          "scope": "The second question is a pointwise extremal comparison. The first question asks for an asymptotic upper bound uniform over M. Question 9 concerns powers of two and Question 10 concerns maximal perfect subsets in dimensions at least two.",
+          "source_statement": "arXiv:2303.07956v2, §3, p. 6, Question 8, second sentence, with the translation-tiling definition in §1, p. 1. https://arxiv.org/html/2303.07956v2#Thmtheorem8"
+        },
+        "dependencies": "The exact frozen file elaborated on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Independent Lean checks establish the swap between unique tile points and unique shifts, interval cardinality and the empty case.",
+        "domains": "ℕ for n and the counts, Finset ℤ for ambient sets and tiles, and Set ℤ for translations.",
+        "evidence": {
+          "audit_sha256": "94ba420a333760db1f414116a29df1000287cef9a64cf5b5272928215234b7ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b80a7ff76078de5112c9b3878386aa596cc2a764b5707d0299a039d84a4c88c6"
+        },
+        "nonvacuity": "The comparison interval has cardinality n and supplies an equality case for every n. Singletons tile ℤ by translates.",
+        "preparer": "site-publication-68704c3677fbd00209037858c8aeef5b4265b89a",
+        "reviewer": "site-review-uTmmTJsF-NJYSR66AXo6qNgcRuRtOctdrvXoJZ0zztU",
+        "source_sha256": "597dae7a35beef9d4013e77611576b13ae4a07ced87b8e9c2301db4d1fd71d02",
+        "target_digest": "6488a28bc396fecba430be5eae9ed7a5d2d1e47445b79cf6a3cdaf8abd20a314"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "68704c3677fbd00209037858c8aeef5b4265b89a",
         "sha256": "597dae7a35beef9d4013e77611576b13ae4a07ced87b8e9c2301db4d1fd71d02"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6488a28bc396fecba430be5eae9ed7a5d2d1e47445b79cf6a3cdaf8abd20a314"
     }
   }
